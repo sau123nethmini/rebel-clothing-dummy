@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oversized Tee 01 – Rebel Clothing</title>
+  <meta name="description" content="Rebel Clothing – streetwear from Sri Lanka. Oversized fits, raw prints, limited drops.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">REBEL</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav"><a href="index.html">Home</a><a href="shop.html" class="active">Shop</a><a href="size-guide.html">Size guide</a><a href="about.html">About</a></nav>
+    <a href="#" class="btn btn--outline" data-whatsapp>Order on WhatsApp</a>
+  </header>
+
+  <main>
+    <p class="breadcrumb"><a href="shop.html">Shop</a> / Oversized tees / Oversized Tee 01</p>
+
+    <section class="product" data-name="Oversized Tee 01">
+      <div class="gallery">
+        <div class="thumbs">
+          <button class="active" aria-label="Front view"><img src="images/tee-chair.jpg" alt="Oversized Tee 01, front"></button>
+          <button aria-label="Back view"><img src="images/tee-floor.jpg" alt="Oversized Tee 01, back"></button>
+          <button aria-label="Detail view"><img src="images/tee-washed.jpg" alt="Oversized Tee 01, print detail"></button>
+          <button aria-label="On model"><img src="images/stool.jpg" alt="Oversized Tee 01 on a model"></button>
+        </div>
+        <img class="gallery__main" src="images/tee-chair.jpg" alt="Oversized Tee 01, front">
+      </div>
+
+      <div class="info">
+        <div>
+          <span class="badge">NEW · DROP 01</span>
+          <h1>OVERSIZED TEE 01</h1>
+          <p class="price">LKR [PRICE]</p>
+        </div>
+
+        <div>
+          <p class="option-label"><span>Colour: <strong id="colour">Black</strong></span></p>
+          <div class="swatches">
+            <button class="swatch active" data-colour="Black" aria-label="Black" style="background:#111"></button>
+            <button class="swatch" data-colour="White" aria-label="White" style="background:#F2F2F2"></button>
+          </div>
+        </div>
+
+        <div>
+          <p class="option-label"><span>Size: <strong id="size">L</strong></span><a href="size-guide.html">Size guide</a></p>
+          <div class="size-grid">
+            <button class="size">S</button>
+            <button class="size">M</button>
+            <button class="size active">L</button>
+            <button class="size">XL</button>
+            <button class="size">XXL</button>
+          </div>
+        </div>
+
+        <div class="order">
+          <a href="#" id="order-btn" class="btn btn--red" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <p class="preview"><span>Message Kalindu receives</span><span id="preview" style="display:inline;font-size:13px;letter-spacing:0;text-transform:none;color:#C8C8C8"></span></p>
+        </div>
+
+        <div class="details">
+          <div><h3>Details</h3><p>[FABRIC, GSM, PRINT TYPE – from Kalindu]</p></div>
+          <div><h3>Fit</h3><p>Oversized fit. Take your usual size for a loose look.</p></div>
+          <div><h3>Delivery</h3><p>[DELIVERY AREAS, TIME AND CHARGES – from Kalindu]</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="related">
+      <h2>YOU MAY ALSO LIKE</h2>
+      <div class="grid">
+        <a href="product.html" class="card" data-cat="">
+          <div class="card__img"><img src="images/tee-floor.jpg" alt="Oversized Tee 02" loading="lazy"></div>
+          <div class="card__row"><span>Oversized Tee 02</span><span>LKR [PRICE]</span></div>
+          <span class="card__meta">Black</span>
+        </a>
+        <a href="product.html" class="card" data-cat="">
+          <div class="card__img"><img src="images/hoodie-blue.jpg" alt="Hoodie 01" loading="lazy"></div>
+          <div class="card__row"><span>Hoodie 01</span><span>LKR [PRICE]</span></div>
+          <span class="card__meta">Black</span>
+        </a>
+        <a href="product.html" class="card" data-cat="">
+          <div class="card__img"><img src="images/tee-washed.jpg" alt="Graphic Tee 01" loading="lazy"></div>
+          <div class="card__row"><span>Graphic Tee 01</span><span>LKR [PRICE]</span></div>
+          <span class="card__meta">Black · Grey</span>
+        </a>
+        <a href="product.html" class="card" data-cat="">
+          <div class="card__img"><img src="images/train.jpg" alt="Hoodie 02" loading="lazy"></div>
+          <div class="card__row"><span>Hoodie 02</span><span>LKR [PRICE]</span></div>
+          <span class="card__meta">Grey</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__row">
+      <div class="footer__links">
+        <a href="https://www.instagram.com/_rebel_clothin_/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#" data-whatsapp>WhatsApp</a>
+      </div>
+      <span>© 2027 Rebel Clothing · Sri Lanka</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
