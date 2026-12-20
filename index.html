@@ -7,11 +7,23 @@
   <meta name="description" content="Rebel Clothing – streetwear from Sri Lanka. Oversized fits, raw prints, limited drops.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@400;500;600;700&family=Oswald:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/lenis.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="locked loading">
+  <!-- LOADER: two hands meet, REBEL logo appears between them -->
+  <div id="loader" role="status" aria-label="Loading Rebel">
+    <div class="ld-bg"></div>
+    <div class="ld-hands">
+      <img class="ld-l" src="images/hand-left.jpg" alt="">
+      <img class="ld-r" src="images/hand-right.jpg" alt="">
+      <span class="ld-logo"><img src="images/logo.png" alt="Rebel – Fashion for the fearless"><i class="ld-shine" aria-hidden="true"></i></span>
+    </div>
+    <div class="ld-foot"><span class="ld-line"><i></i></span><span class="ld-pct mono">000</span></div>
+    <button class="ld-skip" type="button">Skip</button>
+  </div>
+
 
   <header class="header">
     <a href="index.html" class="logo"><img src="images/logo.png" alt="Rebel – Fashion for the fearless"></a>
@@ -25,15 +37,26 @@
     <section class="hx" id="top">
       <div class="hx-rays" aria-hidden="true"></div>
       <div class="hx-word chrome" aria-hidden="true">REBEL</div>
+      <video class="hx-statue" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <script>
+        /* transparent WebM puts the statue in front of REBEL; Safari can't show WebM transparency, so it gets the blended MP4 */
+        (function () {
+          var v = document.currentScript.previousElementSibling;
+          var ua = navigator.userAgent;
+          var safari = /Safari/.test(ua) && !/Chrome|Chromium|Edg|Android/.test(ua);
+          if (!safari && v.canPlayType('video/webm; codecs="vp09.00.10.08"')) { v.src = 'video/statue-alpha.webm'; }
+          else { v.src = 'video/statue.mp4'; v.poster = 'video/statue-poster.jpg'; v.classList.add('blend'); }
+        })();
+      </script>
       <div class="hx-scene" aria-hidden="true">
         <div class="hx-world">
           <div class="hx-ring r2"></div>
           <div class="hx-ring r1"></div>
           <div class="hx-ring r3"></div>
-          <img class="hx-figure" src="images/hero.jpg" alt="">
           <div class="hx-orbit"></div>
         </div>
       </div>
+      <div class="hx-ground" aria-hidden="true"></div>
       <canvas class="hx-dust" aria-hidden="true"></canvas>
 
       <div class="hx-top"><span class="mono">DROP 01 · COLOMBO</span><span class="mono">MMXXVII</span></div>
@@ -256,6 +279,7 @@
     <div class="footer__word" aria-hidden="true">REBEL</div>
   </footer>
 
+  <script src="js/loader.js"></script>
   <script src="js/main.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/motion.js"></script>

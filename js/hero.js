@@ -11,6 +11,10 @@
   const rings = [...hero.querySelectorAll('.hx-ring')];
   const word = hero.querySelector('.hx-word');
   const copy = hero.querySelector('.hx-bottom');
+  const bgv = hero.querySelector('.hx-video');
+  const statue = hero.querySelector('.hx-statue');
+  if (statue && reduce) { statue.removeAttribute('autoplay'); statue.pause(); }
+  if (bgv && reduce) { bgv.removeAttribute('autoplay'); bgv.pause(); }
 
   // words on the ring: text + style
   const WORDS = [
@@ -42,6 +46,8 @@
     world.style.transform = `translateY(${sc * 140}px) rotateX(${-10 + sy * -8 - sc * 18}deg) rotateY(${sx * 14 + sc * 25}deg) rotateZ(-6deg) scale(${1 - sc * .12})`;
     if (word) { word.style.translate = `${sx * -30}px calc(-62% + ${sy * -16 - sc * 220}px)`; word.style.scale = 1 + sc * .25; word.style.opacity = (0.9 * (1 - sc * 1.3)).toFixed(3); }
     if (copy) copy.style.opacity = (1 - sc * 2).toFixed(3);
+    if (statue) statue.style.transform = `translate(calc(-50% + ${sx * 26}px), calc(-50% + ${sy * 14 + sc * 120}px)) scale(${1 - sc * 0.1})`;
+    if (bgv) bgv.style.transform = `scale(${1.08 + sc * 0.15}) translate(${sx * -14}px, ${sy * -10 + sc * 60}px)`;
 
     const base = t * 0.0045;
     spans.forEach((s, i) => {

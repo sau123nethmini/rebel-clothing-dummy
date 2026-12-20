@@ -27,6 +27,9 @@ Open `index.html` in a browser. No install needed.
 - js/motion.js – scroll effects (story, colourways, spotlight, tilt, reveals)
 - js/vendor/lenis.min.js + css/lenis.css – smooth scrolling (Lenis, MIT licence)
 - js/main.js – mobile menu, shop filter, product picker, WhatsApp links
+- video/hero-greek.mp4 – dark Greek film cuts playing behind the hero (dummy, from a brand ad – replace before going live)
+- js/loader.js – opening loader: two hands reach for each other and the REBEL logo lights up between them (once per visit, Skip button)
+- video/statue.mp4 – statue film in the middle of the hero (dummy wallpaper video)
 - js/hero.js – homepage hero: chrome REBEL, 3D words orbiting the model, spinning chrome rings, floating dust, mouse tilt
 - images/logo.png – Rebel logo (background made transparent)
 - js/fly.js – fly-through section after the hero: photos float in 3D and rush past as you scroll, with 4 chapter lines
@@ -36,3 +39,19 @@ Open `index.html` in a browser. No install needed.
 - js/made-video.js + video/making.mp4 – "How it's made": scrolling plays the video forward/back, chapters change with it (video is dummy, replace with Rebel footage)
 - js/ring.js – 3D ring gallery in the Lookbook section (auto-spins, drag to spin, arrows, click a photo to bring it to the front)
 - js/looks.js – Shop the look section on the homepage (edit the LOOKS list at the top to change photos, pieces and pin positions)
+
+## v13 changes
+- Loader: the two hands now come in from the left and right edges of the screen; logo sits between the fingers.
+- Hero: background Greek video removed. The statue (video/statue-alpha.webm, transparent) sits in front of the REBEL letters.
+  Safari can't show transparent WebM, so it falls back to video/statue.mp4 blended behind the letters.
+
+## v14
+- Loader: the glow spot behind the logo is removed. The logo fades in sharp and a chrome shine sweeps across it.
+
+## v15
+- Loader: hands are the same size so the logo sits dead centre; slower, smoother slide-in.
+- Exit: the camera flies into the logo (through the R star). The black screen gets a logo-shaped hole that grows until the hero fills the screen, and the hero settles back from a zoom.
+
+## v16
+- Logo dive is now one continuous JS camera move (exponential zoom, easeInOutCubic, 2.3s), synced with the hero settling in.
+- Hero made lighter to draw: removed heavy drop-shadow filters on the rings, orbit words, REBEL word and statue (about 3x more frames per second in testing).
