@@ -151,7 +151,7 @@
 
   /* ---------- scroll-built tee (smoothed) ---------- */
   const made = $('made');
-  if (made) {
+  if (made && !made.querySelector('video')) {
     const steps = [
       ['I.', 'BLANK CANVAS', 'It starts as heavyweight cotton, cut oversized with a dropped shoulder. Every piece is checked before it is printed.'],
       ['II.', 'CUT & PUT TOGETHER', 'Four panels, matched and stitched. The fit is boxy on purpose: it hangs, it doesn\u2019t cling.'],

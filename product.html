@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oversized Tee 01 – Rebel Clothing</title>
+  <title>Rebel Heavyweight Hoodie – Rebel Clothing</title>
   <meta name="description" content="Rebel Clothing – streetwear from Sri Lanka. Oversized fits, raw prints, limited drops.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/lenis.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,55 +21,64 @@
   </header>
 
   <main>
-    <p class="breadcrumb"><a href="shop.html">Shop</a> / Oversized tees / Oversized Tee 01</p>
+    <p class="breadcrumb"><a href="shop.html">Shop</a> / Hoodies / Rebel Heavyweight Hoodie</p>
 
-    <section class="product" data-name="Oversized Tee 01">
-      <div class="gallery">
-        <div class="thumbs">
-          <button class="active" aria-label="Front view"><img src="images/tee-chair.jpg" alt="Oversized Tee 01, front"></button>
-          <button aria-label="Back view"><img src="images/tee-floor.jpg" alt="Oversized Tee 01, back"></button>
-          <button aria-label="Detail view"><img src="images/tee-washed.jpg" alt="Oversized Tee 01, print detail"></button>
-          <button aria-label="On model"><img src="images/stool.jpg" alt="Oversized Tee 01 on a model"></button>
+    <section class="rw-wrap" id="rw">
+      <div class="rw">
+        <div class="rw-stage">
+          <div class="rw-floor"></div>
+          <span class="lk-corner tl"></span><span class="lk-corner tr"></span><span class="lk-corner bl"></span><span class="lk-corner br"></span>
+          <div class="rw-head">
+            <span class="lk-chip">DROP 01 · HOODIE</span>
+            <h1>WEAR IT<br>YOUR WAY.</h1>
+            <p>One hoodie, six colourways, styled head to toe. Tap a model to see every piece.</p>
+          </div>
+          <div class="rw-hud mono">REBEL // PRODUCT.SYS<br>BUILD 2027.01 : ONLINE<br>RENDER : STUDIO_GREY
+            <div class="lk-json mono" id="lk-json"></div>
+          </div>
+          <div class="rw-line"></div>
+          <div class="rw-focus">
+            <div class="rw-frame"><img src="images/looks/look-black.png" alt=""></div>
+            <div class="rw-flabel"><span class="mono">COLOURWAY 01 / 06</span><strong>JET BLACK</strong></div>
+            <button class="lk-close" aria-label="Back to all colourways">✕</button>
+            <div class="lk-hint mono">TAP A PIN OR A PIECE TO ZOOM IN</div>
+          </div>
+          <div class="lk-nav">
+            <button class="lk-arrow lk-prev" aria-label="Previous colourway">←</button>
+            <div class="lk-dots"></div>
+            <button class="lk-arrow lk-next" aria-label="Next colourway">→</button>
+          </div>
         </div>
-        <img class="gallery__main" src="images/tee-chair.jpg" alt="Oversized Tee 01, front">
+
+        <aside class="rw-panel" aria-label="Product details">
+          <div class="rw-info">
+            <span class="badge">NEW · DROP 01</span>
+            <h2>REBEL HEAVYWEIGHT HOODIE</h2>
+            <p class="price">LKR [PRICE]</p>
+            <div class="rw-opt">
+              <p class="option-label"><span>Colour: <strong id="rw-colour">Jet Black</strong></span></p>
+              <div class="rw-sw" role="group" aria-label="Colour"></div>
+            </div>
+            <div class="rw-opt">
+              <p class="option-label"><span>Size: <strong id="rw-size">L</strong></span><a href="size-guide.html">Size guide</a></p>
+              <div class="rw-sizes" role="group" aria-label="Size"></div>
+            </div>
+            <button class="btn btn--red" id="rw-order-hoodie" style="width:100%;margin-top:18px">Order this hoodie on WhatsApp</button>
+          </div>
+          <h3>IN THIS LOOK <span>3 PIECES</span></h3>
+          <div class="lk-items"></div>
+          <div class="lk-foot">
+            <div class="lk-bundle"><p>Complete the look<small>Bundle all 3 and save 10%</small></p><span>LKR [PRICE]</span></div>
+            <button class="lk-order">Order full look on WhatsApp <span aria-hidden="true">→</span></button>
+            <p class="lk-picked"></p>
+          </div>
+        </aside>
       </div>
 
-      <div class="info">
-        <div>
-          <span class="badge">NEW · DROP 01</span>
-          <h1>OVERSIZED TEE 01</h1>
-          <p class="price">LKR [PRICE]</p>
-        </div>
-
-        <div>
-          <p class="option-label"><span>Colour: <strong id="colour">Black</strong></span></p>
-          <div class="swatches">
-            <button class="swatch active" data-colour="Black" aria-label="Black" style="background:#111"></button>
-            <button class="swatch" data-colour="White" aria-label="White" style="background:#F2F2F2"></button>
-          </div>
-        </div>
-
-        <div>
-          <p class="option-label"><span>Size: <strong id="size">L</strong></span><a href="size-guide.html">Size guide</a></p>
-          <div class="size-grid">
-            <button class="size">S</button>
-            <button class="size">M</button>
-            <button class="size active">L</button>
-            <button class="size">XL</button>
-            <button class="size">XXL</button>
-          </div>
-        </div>
-
-        <div class="order">
-          <a href="#" id="order-btn" class="btn btn--red" target="_blank" rel="noopener">Order on WhatsApp</a>
-          <p class="preview"><span>Message Kalindu receives</span><span id="preview" style="display:inline;font-size:13px;letter-spacing:0;text-transform:none;color:#C8C8C8"></span></p>
-        </div>
-
-        <div class="details">
-          <div><h3>Details</h3><p>[FABRIC, GSM, PRINT TYPE – from Kalindu]</p></div>
-          <div><h3>Fit</h3><p>Oversized fit. Take your usual size for a loose look.</p></div>
-          <div><h3>Delivery</h3><p>[DELIVERY AREAS, TIME AND CHARGES – from Kalindu]</p></div>
-        </div>
+      <div class="details" style="max-width:760px;margin-top:48px">
+        <div><h3>Details</h3><p>[FABRIC, GSM, PRINT TYPE – from Kalindu]</p></div>
+        <div><h3>Fit</h3><p>Oversized fit with a dropped shoulder. Take your usual size for a loose look.</p></div>
+        <div><h3>Delivery</h3><p>[DELIVERY AREAS, TIME AND CHARGES – from Kalindu]</p></div>
       </div>
     </section>
 
@@ -111,5 +121,8 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/product-runway.js"></script>
 </body>
 </html>

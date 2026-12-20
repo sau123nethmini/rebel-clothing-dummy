@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/lenis.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -53,6 +54,18 @@
       <span class="hx-scroll" aria-hidden="true"></span>
     </section>
 
+    <!-- FLY-THROUGH -->
+    <section class="fly" aria-label="Rebel universe">
+      <div class="fly-sticky">
+        <div class="fly-stage" aria-hidden="true"><div class="fly-space"></div></div>
+        <div class="fly-line"><span class="label">Scroll to enter</span><h2><span class="greek chrome">THE REBEL</span><br>UNIVERSE</h2></div>
+        <div class="fly-line"><span class="label">Chapter I</span><h2>BORN ON THE STREETS.<br>BUILT FOR THE FEARLESS.</h2></div>
+        <div class="fly-line"><span class="label">Chapter II</span><h2>LIMITED DROPS.<br><span style="color:var(--red)">ZERO RULES.</span></h2></div>
+        <div class="fly-line"><span class="label">Chapter III</span><h2><span class="greek chrome">WEAR THE</span><br>REBELLION</h2><a href="shop.html" class="btn btn--light">Shop the drop</a></div>
+        <span class="fly-hint">KEEP SCROLLING ↓</span>
+      </div>
+    </section>
+
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">REBEL ✕ CLOTHING FOR THE REBELS ✕ LIMITED DROPS ✕ ORDER ON WHATSAPP ✕ REBEL ✕ CLOTHING FOR THE REBELS ✕ LIMITED DROPS ✕ ORDER ON WHATSAPP ✕ REBEL ✕ CLOTHING FOR THE REBELS ✕ LIMITED DROPS ✕ ORDER ON WHATSAPP ✕ REBEL ✕ CLOTHING FOR THE REBELS ✕ LIMITED DROPS ✕ ORDER ON WHATSAPP ✕ </div>
@@ -81,8 +94,8 @@
         <h2>DROP 01:<br>THE COLLECTION</h2>
         <a href="shop.html" class="link-line">View all products</a>
       </div>
-      <div class="grid">
-        <article class="card card--boxed">
+      <div class="grid reveal">
+        <article class="card card--boxed tilt">
           <a href="product.html" class="card__img"><img src="images/tee-chair.jpg" alt="Oversized Tee 01" loading="lazy"></a>
           <div class="card__body">
             <div class="card__row"><span>Oversized Tee 01</span><span>LKR [PRICE]</span></div>
@@ -90,7 +103,7 @@
             <a href="#" class="btn btn--outline" data-product="Oversized Tee 01">Order on WhatsApp</a>
           </div>
         </article>
-        <article class="card card--boxed">
+        <article class="card card--boxed tilt">
           <a href="product.html" class="card__img"><img src="images/tee-floor.jpg" alt="Oversized Tee 02" loading="lazy"></a>
           <div class="card__body">
             <div class="card__row"><span>Oversized Tee 02</span><span>LKR [PRICE]</span></div>
@@ -98,7 +111,7 @@
             <a href="#" class="btn btn--outline" data-product="Oversized Tee 02">Order on WhatsApp</a>
           </div>
         </article>
-        <article class="card card--boxed">
+        <article class="card card--boxed tilt">
           <a href="product.html" class="card__img"><img src="images/hoodie-blue.jpg" alt="Hoodie 01" loading="lazy"></a>
           <div class="card__body">
             <div class="card__row"><span>Hoodie 01</span><span>LKR [PRICE]</span></div>
@@ -148,9 +161,23 @@
       </div>
     </section>
 
+    <!-- SCROLL-BUILT STORY -->
+    <section id="made">
+      <div class="stick">
+        <div class="st-txt" id="sttxt">
+          <div class="st-n" id="stn">I.</div>
+          <h2 class="st-h" id="sth">FROM THE FIBRE</h2>
+          <p class="st-p" id="stp"></p>
+          <div class="bar"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        </div>
+        <video class="mv-video mv-bg" src="video/making.mp4" poster="video/making-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+        <div class="mv-shade" aria-hidden="true"></div>
+      </div>
+    </section>
+
     <!-- LOOKBOOK -->
     <section class="section section--dark" id="lookbook">
-      <div class="section-head container">
+      <div class="section-head container reveal">
         <h2>LOOKBOOK</h2>
         <p>Gym. Street. Night. Shot on the people who wear it.</p>
       </div>
@@ -177,8 +204,20 @@
       </div>
     </section>
 
+    <!-- AFTER DARK SPOTLIGHT -->
+    <section class="section container">
+      <div class="spot">
+        <div class="reveal">
+          <p class="label" style="margin-bottom:16px">The stories</p>
+          <div class="tabs" role="tablist" id="tabs"></div>
+          <div class="spot-txt" id="spot-txt"></div>
+        </div>
+        <div class="spot-stage" id="spot-stage"><img src="images/stool.jpg" alt="Gym look"><b>Move to light the look</b></div>
+      </div>
+    </section>
+
     <!-- MANIFESTO -->
-    <section class="section container split">
+    <section class="section container split reveal">
       <img class="split__img" src="images/manifesto.jpg" alt="Model in a black slogan hoodie on a red background" loading="lazy">
       <div class="split__text">
         <p class="label">Manifesto</p>
@@ -189,7 +228,7 @@
     </section>
 
     <!-- SIZE GUIDE TEASER -->
-    <section class="box">
+    <section class="box reveal">
       <div>
         <h2>FIND YOUR FIT</h2>
         <p>Oversized cuts. Check the size chart before you order.</p>
@@ -218,8 +257,13 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/made-video.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/looks.js"></script>
   <script src="js/ring.js"></script>
+  <script src="js/fly.js"></script>
+  <script src="js/scroll.js"></script>
 </body>
 </html>

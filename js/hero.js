@@ -10,6 +10,7 @@
   const orbit = hero.querySelector('.hx-orbit');
   const rings = [...hero.querySelectorAll('.hx-ring')];
   const word = hero.querySelector('.hx-word');
+  const copy = hero.querySelector('.hx-bottom');
 
   // words on the ring: text + style
   const WORDS = [
@@ -36,8 +37,11 @@
   function frame() {
     t += reduce ? 0 : 1;
     sx += (mx - sx) * .05; sy += (my - sy) * .05;
-    world.style.transform = `rotateX(${-10 + sy * -8}deg) rotateY(${sx * 14}deg) rotateZ(-6deg)`;
-    if (word) word.style.translate = `${sx * -30}px calc(-62% + ${sy * -16}px)`;
+    // scroll: word drifts up and fades, figure sinks, the world tips forward
+    const sc = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1)));
+    world.style.transform = `translateY(${sc * 140}px) rotateX(${-10 + sy * -8 - sc * 18}deg) rotateY(${sx * 14 + sc * 25}deg) rotateZ(-6deg) scale(${1 - sc * .12})`;
+    if (word) { word.style.translate = `${sx * -30}px calc(-62% + ${sy * -16 - sc * 220}px)`; word.style.scale = 1 + sc * .25; word.style.opacity = (0.9 * (1 - sc * 1.3)).toFixed(3); }
+    if (copy) copy.style.opacity = (1 - sc * 2).toFixed(3);
 
     const base = t * 0.0045;
     spans.forEach((s, i) => {
@@ -47,7 +51,7 @@
       const front = Math.cos(a);                // 1 = facing us, -1 = behind
       s.style.opacity = (0.35 + 0.65 * Math.max(0, front)).toFixed(3);
     });
-    rings.forEach((rg, i) => { rg.style.transform = `${ringBase[i]} rotateZ(${t * ringSpeed[i]}deg)`; });
+    rings.forEach((rg, i) => { rg.style.transform = `${ringBase[i]} rotateZ(${t * ringSpeed[i] + sc * 220 * ringSpeed[i] * 10}deg)`; });
     if (!reduce) requestAnimationFrame(frame);
   }
   frame();
