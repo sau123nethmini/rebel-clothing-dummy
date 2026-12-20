@@ -7,28 +7,50 @@
   <meta name="description" content="Rebel Clothing – streetwear from Sri Lanka. Oversized fits, raw prints, limited drops.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cinzel:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header class="header">
-    <a href="index.html" class="logo">REBEL</a>
+    <a href="index.html" class="logo"><img src="images/logo.png" alt="Rebel – Fashion for the fearless"></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav"><a href="index.html" class="active">Home</a><a href="shop.html">Shop</a><a href="size-guide.html">Size guide</a><a href="about.html">About</a></nav>
     <a href="#" class="btn btn--outline" data-whatsapp>Order on WhatsApp</a>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="hero">
-      <h1 class="hero__title">REBEL</h1>
-      <img class="hero__model" src="images/hero.jpg" alt="Model in a black oversized hoodie, back view">
-      <p class="hero__text">Streetwear from Sri Lanka. Oversized fits, raw prints, limited drops.</p>
-      <div class="hero__cta">
-        <span class="label">Drop 01 is live</span>
-        <a href="shop.html" class="btn btn--light">Shop the drop</a>
+    <!-- HERO: dark Greek x hip-hop -->
+    <section class="hx" id="top">
+      <div class="hx-rays" aria-hidden="true"></div>
+      <div class="hx-word chrome" aria-hidden="true">REBEL</div>
+      <div class="hx-scene" aria-hidden="true">
+        <div class="hx-world">
+          <div class="hx-ring r2"></div>
+          <div class="hx-ring r1"></div>
+          <div class="hx-ring r3"></div>
+          <img class="hx-figure" src="images/hero.jpg" alt="">
+          <div class="hx-orbit"></div>
+        </div>
       </div>
+      <canvas class="hx-dust" aria-hidden="true"></canvas>
+
+      <div class="hx-top"><span class="mono">DROP 01 · COLOMBO</span><span class="mono">MMXXVII</span></div>
+      <span class="hx-side" aria-hidden="true">ΡΕΒΕΛ · FASHION FOR THE FEARLESS</span>
+      <span class="hx-num" aria-hidden="true">I — XII</span>
+
+      <div class="hx-bottom">
+        <div>
+          <h1 class="sr-only">Rebel – Fashion for the fearless</h1>
+          <p class="hx-tag chrome">FASHION FOR THE FEARLESS</p>
+          <p class="small">Streetwear from Sri Lanka. Oversized fits, raw prints, limited drops.</p>
+        </div>
+        <div class="hx-cta">
+          <span class="label">Drop 01 is live</span>
+          <a href="shop.html" class="btn btn--light">Shop the drop</a>
+        </div>
+      </div>
+      <span class="hx-scroll" aria-hidden="true"></span>
     </section>
 
     <!-- MARQUEE -->
@@ -87,18 +109,71 @@
       </div>
     </section>
 
+    <!-- SHOP THE LOOK -->
+    <section class="looks" id="looks">
+      <div class="lk">
+        <div class="lk-stage">
+          <span class="lk-corner tl"></span><span class="lk-corner tr"></span><span class="lk-corner bl"></span><span class="lk-corner br"></span>
+          <div class="lk-head">
+            <span class="lk-chip">DROP 01</span>
+            <h2>SHOP THE LOOK.</h2>
+            <p>Five looks from the drop, styled head to toe. Tap a look to see every piece.</p>
+          </div>
+          <div class="lk-hud mono">REBEL // DROP 01 · LOOKBOOK<br>BUILD 2027.01 : ONLINE<br>CITY : COLOMBO
+            <div class="lk-json mono" id="lk-json"></div>
+          </div>
+          <div class="lk-line"></div>
+          <div class="lk-focus">
+            <div class="lk-bgblur"></div>
+            <div class="lk-frame"><img src="images/stool.jpg" alt=""></div>
+            <div class="lk-flabel"><span class="mono">LOOK 03 / 05</span><strong>STILL</strong></div>
+            <button class="lk-close" aria-label="Close look">✕</button>
+            <div class="lk-hint mono">TAP A PIN OR A PIECE TO ZOOM IN</div>
+          </div>
+          <div class="lk-nav">
+            <button class="lk-arrow lk-prev" aria-label="Previous look">←</button>
+            <div class="lk-dots"></div>
+            <button class="lk-arrow lk-next" aria-label="Next look">→</button>
+          </div>
+        </div>
+        <aside class="lk-panel" aria-label="Pieces in this look">
+          <h3>IN THIS LOOK <span id="lk-count"></span></h3>
+          <div class="lk-items"></div>
+          <div class="lk-foot">
+            <div class="lk-bundle"><p>Complete the look<small id="lk-bundle-n"></small></p><span>LKR [PRICE]</span></div>
+            <button class="lk-order">Order full look on WhatsApp <span aria-hidden="true">→</span></button>
+            <p class="lk-picked"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
     <!-- LOOKBOOK -->
     <section class="section section--dark" id="lookbook">
       <div class="section-head container">
         <h2>LOOKBOOK</h2>
         <p>Gym. Street. Night. Shot on the people who wear it.</p>
       </div>
-      <div class="lookbook">
-        <img class="lb-1" src="images/stool.jpg" alt="Model on a stool in a black graphic tee" loading="lazy">
-        <img class="lb-2" src="images/street.jpg" alt="Model in a white tee between concrete towers" loading="lazy">
-        <img class="lb-3" src="images/model-hoodie.jpg" alt="Model in a black hoodie with white sleeve print" loading="lazy">
-        <img class="lb-4" src="images/crowd.jpg" alt="Model in a washed black tee in a crowd" loading="lazy">
-        <img class="lb-5" src="images/tee-washed.jpg" alt="Back print of a washed grey tee" loading="lazy">
+      <div class="ring-scene" aria-roledescription="carousel" aria-label="Lookbook gallery. Drag or use the arrows to spin.">
+        <div class="ring">
+          <figure class="ring__card"><img src="images/stool.jpg" alt="Model on a stool in a black graphic tee" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/street.jpg" alt="Model in a white tee between concrete towers" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/model-hoodie.jpg" alt="Model in a black hoodie with white sleeve print" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/crowd.jpg" alt="Model in a washed black tee in a crowd" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/tee-washed.jpg" alt="Back print of a washed grey tee" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/hero.jpg" alt="Model in a black graphic hoodie, back view" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/escalator.jpg" alt="Model in a graphic tee on a subway escalator" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/manifesto.jpg" alt="Model in a slogan hoodie on a red background" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/train.jpg" alt="Model in a black hoodie at a train platform" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/tee-floor.jpg" alt="Graphic tee on a concrete floor" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/hoodie-blue.jpg" alt="Model in a washed blue hoodie" loading="lazy" draggable="false"></figure>
+          <figure class="ring__card"><img src="images/tee-chair.jpg" alt="Black tee hanging on a chair" loading="lazy" draggable="false"></figure>
+        </div>
+      </div>
+      <div class="ring-controls container">
+        <button class="ring-btn" data-dir="-1" aria-label="Spin left">←</button>
+        <span class="mono-label" id="ring-label">DRAG TO SPIN · 01 / 12</span>
+        <button class="ring-btn" data-dir="1" aria-label="Spin right">→</button>
       </div>
     </section>
 
@@ -143,5 +218,8 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/looks.js"></script>
+  <script src="js/ring.js"></script>
 </body>
 </html>
