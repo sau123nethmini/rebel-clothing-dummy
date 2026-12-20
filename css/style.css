@@ -902,7 +902,7 @@ body.locked { overflow: hidden; height: 100vh; }
 #colour .btn { border-color: currentColor; color: inherit; background: transparent; }
 
 /* ---------- After dark spotlight ---------- */
-.spot { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 48px; align-items: center; }
+.spot { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: center; }
 .tabs { display: flex; gap: 24px; margin-bottom: 22px; }
 .tabs button {
   background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 0; min-height: 44px; cursor: pointer;
@@ -913,7 +913,7 @@ body.locked { overflow: hidden; height: 100vh; }
 .spot-txt.sw { opacity: 0; }
 .spot-txt p { color: #C8C8C8; max-width: 430px; line-height: 1.7; }
 .spot-txt .meta { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
-.spot-stage { position: relative; aspect-ratio: 4 / 4.4; overflow: hidden; cursor: crosshair; background: #111; }
+.spot-stage { position: relative; aspect-ratio: 4 / 5; width: min(100%, 440px, 56vh); justify-self: center; overflow: hidden; cursor: crosshair; background: #111; }
 .spot-stage img { width: 100%; height: 100%; object-fit: cover; transition: opacity .4s, transform .6s; }
 .spot-stage.sw img { opacity: 0; transform: scale(1.04); }
 .spot-stage::after {
@@ -1210,8 +1210,7 @@ img.fx-curtain { scale: 1; }
 /* exit: hands pull back, logo flares */
 #loader.out .ld-l { animation: ldOutL 1.1s cubic-bezier(.6,0,.4,1) forwards; }
 #loader.out .ld-r { animation: ldOutR 1.1s cubic-bezier(.6,0,.4,1) forwards; }
-#loader.out .ld-logo { opacity: 1; filter: none; transform-origin: 19% 46%; animation: none; will-change: transform, opacity; }
-#loader.out .ld-shine { display: none; }
+#loader.out .ld-shine { animation: ldShine 1s ease-in-out .15s both; }
 #loader.out .ld-foot, #loader.out .ld-skip { opacity: 0; transition: opacity .3s; }
 @keyframes ldInL { to { transform: translateX(0); opacity: 1; } }
 @keyframes ldInR { to { transform: translateX(0); opacity: 1; } }
@@ -1246,23 +1245,25 @@ body.loading .hx-statue { animation-play-state: paused; }
 .hx { background: radial-gradient(ellipse 60% 55% at 50% 45%, #1c1c1c 0%, #0a0a0a 55%, #000 100%); }
 
 /* ==========================================================
-   LOADER EXIT – the camera flies into the logo and lands on the hero.
-   The black layer gets a logo-shaped hole, then both grow from the R.
+   LOADER EXIT – the logo flies up and docks in the header.
+   The black screen fades away underneath it while the hands leave.
    ========================================================== */
 .ld-bg { position: absolute; inset: 0; background: #000; }
-#loader.out .ld-bg {
-  -webkit-mask: linear-gradient(#000 0 0), url(../images/logo.png) var(--lx) var(--ly) / var(--lw) var(--lh) no-repeat;
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) exclude, url(../images/logo.png) var(--lx) var(--ly) / var(--lw) var(--lh) no-repeat;
-  transform-origin: var(--ox) var(--oy); will-change: transform; backface-visibility: hidden;
+#loader.out .ld-bg { opacity: 0; transition: opacity 1.1s cubic-bezier(.4,0,.2,1) .25s; }
+#loader.out .ld-logo { opacity: 1; filter: none; animation: none; will-change: transform; }
+/* header logo waits (invisible) until the flying logo lands on it */
+body.logo-wait .header .logo img { opacity: 0; }
+.header .logo img.docked { animation: logoDock .9s cubic-bezier(.2,.8,.2,1); }
+@keyframes logoDock {
+  0% { filter: brightness(2.2) drop-shadow(0 0 14px rgba(255,255,255,.9)); }
+  100% { filter: none; }
 }
-@keyframes ldDive { 0% { scale: 1; } 20% { scale: 1.35; } 40% { scale: 2.2; } 60% { scale: 4.5; } 75% { scale: 10; } 88% { scale: 28; } 100% { scale: 80; } }
-@keyframes ldLogoFade { 0%, 45% { opacity: 1; } 80%, 100% { opacity: 0; } }
-#loader.done { transition: opacity .25s, visibility 0s linear .25s; }
-/* hero settles back as the camera arrives */
-body.diving .hx { animation: hxDive 2.8s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes hxDive { from { scale: 1.3; opacity: .4; } to { scale: 1; opacity: 1; } }
+/* the header itself slides down into place as the logo arrives */
+body.diving .header { animation: hdrIn 1s cubic-bezier(.2,.8,.2,1) .35s both; }
+@keyframes hdrIn { from { translate: 0 -100%; } to { translate: 0 0; } }
+body.diving .hx { animation: hxDive 2s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes hxDive { from { scale: 1.12; opacity: 0; } to { scale: 1; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  #loader.out .ld-bg, #loader.out .ld-logo, body.diving .hx { animation: none !important; }
+  body.diving .hx, body.diving .header { animation: none !important; }
   #loader.out { opacity: 0; transition: opacity .5s; }
 }

@@ -31,35 +31,32 @@
   function close() {
     if (closing) return; closing = true;
     try { sessionStorage.setItem('rebel-loader', '1'); } catch (_) {}
-    // line the logo-shaped hole up with the logo, and dive in through the R
-    const logo = el.querySelector('.ld-logo');
-    const r = logo.getBoundingClientRect();
-    const st = el.style;
-    st.setProperty('--lx', r.left + 'px'); st.setProperty('--ly', r.top + 'px');
-    st.setProperty('--lw', r.width + 'px'); st.setProperty('--lh', r.height + 'px');
-    st.setProperty('--ox', (r.left + r.width * 0.19) + 'px'); st.setProperty('--oy', (r.top + r.height * 0.46) + 'px');
     scrollTo(0, 0);
-    finish(); body.classList.add('diving');
+    const logo = el.querySelector('.ld-logo');
+    const target = document.querySelector('.header .logo img');
+    const a = logo.getBoundingClientRect(), b = target ? target.getBoundingClientRect() : null;   // measure before the header starts moving
+    body.classList.add('logo-wait', 'diving');
+    finish();
     el.classList.add('out');
-    if (reduce) { setTimeout(() => el.classList.add('done'), 500); setTimeout(() => { el.remove(); body.classList.remove('diving'); }, 1200); return; }
+    const end = () => {
+      body.classList.remove('logo-wait');
+      if (target) { target.classList.add('docked'); setTimeout(() => target.classList.remove('docked'), 1000); }
+      el.remove();
+      setTimeout(() => body.classList.remove('diving'), 1200);
+    };
+    if (reduce || !target || !logo.animate) { setTimeout(end, 500); return; }
 
-    // one continuous camera move: scale grows exponentially, so every frame
-    // feels like the same steady push forward (no speed jumps)
-    const bg = el.querySelector('.ld-bg');
-    el.style.transition = 'none';
-    const DUR = 2300, MAX = 90, lnMax = Math.log(MAX);
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // easeInOutCubic
-    const t0 = performance.now();
-    (function dive(now) {
-      const t = Math.min(1, (now - t0) / DUR);
-      const k = Math.exp(lnMax * ease(t));
-      bg.style.transform = `scale(${k})`;
-      logo.style.transform = `scale(${k})`;
-      logo.style.opacity = String(Math.max(0, 1 - Math.max(0, t - .35) / .35));
-      if (t > .82) el.style.opacity = String(1 - (t - .82) / .18);
-      if (t < 1) requestAnimationFrame(dive);
-      else { el.remove(); body.classList.remove('diving'); }
-    })(t0);
+    // fly the loader logo onto the header logo (centre to centre, size to size)
+    const dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+    const dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+    const k = b.width / a.width;
+    const mid = `translate(${dx * 0.35}px, ${dy * 0.55 - 40}px) scale(${1 + (k - 1) * 0.35}) rotate(-6deg)`;
+    logo.animate([
+      { transform: 'none', offset: 0 },
+      { transform: 'translateY(12px) scale(1.06)', offset: 0.14 },          // small wind-up
+      { transform: mid, offset: 0.55 },                                      // arcs up and to the left
+      { transform: `translate(${dx}px, ${dy}px) scale(${k}) rotate(0deg)`, offset: 1 }
+    ], { duration: 1500, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' }).finished.then(end);
   }
   el.querySelector('.ld-skip').addEventListener('click', close);
   setTimeout(() => { loaded = true; }, 8000);   // never wait forever on a slow connection

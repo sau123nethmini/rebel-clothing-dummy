@@ -55,3 +55,15 @@ Open `index.html` in a browser. No install needed.
 ## v16
 - Logo dive is now one continuous JS camera move (exponential zoom, easeInOutCubic, 2.3s), synced with the hero settling in.
 - Hero made lighter to draw: removed heavy drop-shadow filters on the rings, orbit words, REBEL word and statue (about 3x more frames per second in testing).
+
+## v17
+- Background music: audio/bg-loop.mp3 (30s instrumental drop from LAVERN - Hold Me, dummy only) loops quietly (16% volume) via js/music.js on every page.
+- Starts on the first click/tap/key (browsers block sound before that), fades in, pauses in background tabs, carries on from the same spot on the next page.
+- Sound on/off button in the header; choice is remembered. Note: opened as a local file it uses a plain <audio> loop; on GitHub Pages it uses Web Audio for a gap-free loop.
+
+## v18
+- Music removed (js/music.js, audio/ and the sound button are gone; ignore the v17 notes).
+- Loader exit: the logo winds up, arcs across the screen with a shine and docks into the header logo, which flashes as it lands. The header slides down and the hero fades in underneath.
+
+## v19
+- "The stories" spotlight image made smaller: max 440px wide (and never taller than ~70% of the screen), 4:5, centred in its column.
